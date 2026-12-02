@@ -33,3 +33,9 @@ describe("totalWithTip", () => {
     expect(totalWithTip(1999, 15)).toBe(2299);
   });
 });
+
+describe("splitBill with a single person at the table", () => {
+  it("gives the whole bill to the only person", () => {
+    expect(splitBill(5000, ["Ana"])).toEqual([{ name: "Ana", cents: 5000 }]);
+  });
+});

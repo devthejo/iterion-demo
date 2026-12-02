@@ -33,3 +33,16 @@ describe("totalWithTip", () => {
     expect(totalWithTip(1999, 15)).toBe(2299);
   });
 });
+
+describe("splitBill with a remainder of two", () => {
+  it("truncates the base share and gives the leftover cents to the first people", () => {
+    const shares = splitBill(10001, ["Ana", "Bob", "Chloé"]);
+    expect(shares.map((s) => s.cents)).toEqual([3334, 3334, 3333]);
+  });
+
+  it("keeps the shares adding up to the bill in cents", () => {
+    const shares = splitBill(10001, ["Ana", "Bob", "Chloé"]);
+    expect(shares.reduce((sum, s) => sum + s.cents, 0)).toBe(10001);
+    expect(shares.map((s) => s.name)).toEqual(["Ana", "Bob", "Chloé"]);
+  });
+});
